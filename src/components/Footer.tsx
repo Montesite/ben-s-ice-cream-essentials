@@ -1,5 +1,5 @@
 import { IceCream } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-header.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
