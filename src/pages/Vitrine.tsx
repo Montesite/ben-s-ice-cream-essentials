@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import logoHeader from "@/assets/logo-header.png";
+import Header from "@/components/Header";
 
 const Vitrine = () => {
   const [iframeHeight, setIframeHeight] = useState(0);
@@ -30,21 +29,11 @@ const Vitrine = () => {
 
   return (
     <div className="h-screen w-full overflow-hidden flex flex-col">
-      {/* Header fixo - 80px */}
-      <header className="h-20 w-full bg-white shadow-sm flex items-center justify-between px-6 flex-shrink-0">
-        <Link to="/" className="flex items-center gap-3">
-          <img src={logoHeader} alt="Garagem do Ben" className="h-12 w-auto" />
-          <span className="text-xl font-heading font-bold text-primary">
-            Garagem do Ben
-          </span>
-        </Link>
-        <Link
-          to="/"
-          className="text-primary hover:text-primary/80 font-medium transition-colors"
-        >
-          ← Voltar ao Site
-        </Link>
-      </header>
+      {/* Header padrão do site */}
+      <Header />
+
+      {/* Espaçador para o header fixo */}
+      <div className="h-20 flex-shrink-0" />
 
       {/* Iframe ocupando o espaço restante */}
       <main className="w-full flex-shrink-0" style={{ height: `${iframeHeight}px` }}>
