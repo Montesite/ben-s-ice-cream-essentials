@@ -107,7 +107,7 @@ export default function Header() {
 
           {/* CTA Button */}
           <a
-            href="https://wa.me/5511985898953"
+            href="https://wa.me/5511993620160"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-full font-medium hover:bg-mint-dark transition-colors duration-200 shadow-soft"
@@ -155,7 +155,7 @@ export default function Header() {
               ))}
               <li className="px-6 pt-4">
                 <a
-                  href="https://wa.me/5511985898953"
+                  href="https://wa.me/5511993620160"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-full font-medium hover:bg-mint-dark transition-colors duration-200"
