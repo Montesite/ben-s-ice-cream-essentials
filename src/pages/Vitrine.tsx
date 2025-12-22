@@ -13,10 +13,19 @@ const Vitrine = () => {
       setIframeHeight(availableHeight);
     };
 
+    // Trava o scroll do body
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
     calculateHeight();
     window.addEventListener("resize", calculateHeight);
 
-    return () => window.removeEventListener("resize", calculateHeight);
+    return () => {
+      window.removeEventListener("resize", calculateHeight);
+      // Restaura o scroll ao sair da página
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
   }, []);
 
   return (
