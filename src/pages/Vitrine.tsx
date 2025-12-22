@@ -16,14 +16,31 @@ const Vitrine = () => {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
 
+    // Remove/oculta o badge do MonteSite APENAS nesta página
+    const badgeEl = document.getElementById("montesite-footer-badge");
+    const prevBadgeDisplay = badgeEl?.style.display;
+    const prevBadgeHeight = badgeEl?.style.height;
+    if (badgeEl) {
+      badgeEl.innerHTML = "";
+      badgeEl.style.display = "none";
+      badgeEl.style.height = "0px";
+    }
+
     calculateHeight();
     window.addEventListener("resize", calculateHeight);
 
     return () => {
       window.removeEventListener("resize", calculateHeight);
+
       // Restaura o scroll ao sair da página
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
+
+      // Restaura o badge nas outras páginas
+      if (badgeEl) {
+        badgeEl.style.display = prevBadgeDisplay ?? "";
+        badgeEl.style.height = prevBadgeHeight ?? "";
+      }
     };
   }, []);
 
