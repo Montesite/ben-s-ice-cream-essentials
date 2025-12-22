@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo-header.png";
 
 const navItems = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
   { label: "Produtos", href: "#produtos" },
+  { label: "Vitrine", href: "/vitrine", isPage: true },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -65,16 +67,25 @@ export default function Header() {
           <ul className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className="text-foreground/80 hover:text-primary font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                >
-                  {item.label}
-                </a>
+                {item.isPage ? (
+                  <Link
+                    to={item.href}
+                    className="text-foreground/80 hover:text-primary font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    className="text-foreground/80 hover:text-primary font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -105,16 +116,26 @@ export default function Header() {
             <ul className="flex flex-col py-4">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }}
-                    className="block px-6 py-3 text-foreground/80 hover:text-primary hover:bg-muted font-medium transition-colors duration-200"
-                  >
-                    {item.label}
-                  </a>
+                  {item.isPage ? (
+                    <Link
+                      to={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block px-6 py-3 text-foreground/80 hover:text-primary hover:bg-muted font-medium transition-colors duration-200"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.href);
+                      }}
+                      className="block px-6 py-3 text-foreground/80 hover:text-primary hover:bg-muted font-medium transition-colors duration-200"
+                    >
+                      {item.label}
+                    </a>
+                  )}
                 </li>
               ))}
               <li className="px-6 pt-4">
