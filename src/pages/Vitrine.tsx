@@ -7,8 +7,8 @@ const Vitrine = () => {
   useEffect(() => {
     const calculateHeight = () => {
       const headerHeight = 80;
-      const badgeHeight = 63;
-      const availableHeight = window.innerHeight - headerHeight - badgeHeight;
+      // Removido o badgeHeight - iframe ocupa todo o espaço restante
+      const availableHeight = window.innerHeight - headerHeight;
       setIframeHeight(availableHeight);
     };
 
