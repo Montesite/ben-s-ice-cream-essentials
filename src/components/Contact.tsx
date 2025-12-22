@@ -5,7 +5,7 @@ const contactInfo = [
     icon: MapPin,
     title: "Endereço",
     content: "Av. Nova América, 1371",
-    subcontent: "Guarulhos, São Paulo",
+    subcontent: "Guarulhos, SP - CEP 07123-250",
   },
   {
     icon: Phone,
