@@ -1,5 +1,6 @@
 import { IceCream } from "lucide-react";
 import logo from "@/assets/logo.png";
+import heroBackground from "@/assets/hero-background.jpg";
 
 export default function Hero() {
   const handleScrollToProducts = () => {
@@ -31,12 +32,15 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center gradient-hero overflow-hidden pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
-      {/* Decorative Elements */}
-      <div className="absolute top-20 left-10 w-32 h-32 bg-pink/30 blob-shape animate-float opacity-60" />
-      <div className="absolute bottom-20 right-10 w-40 h-40 bg-primary/30 blob-shape animate-float-delayed opacity-60" />
-      <div className="absolute top-1/3 right-1/4 w-24 h-24 bg-blue-candy/40 blob-shape animate-float opacity-50" />
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBackground})` }}
+      />
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
