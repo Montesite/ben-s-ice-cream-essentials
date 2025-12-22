@@ -1,4 +1,7 @@
 import { IceCream, Droplets, Cherry, Package, Sparkles } from "lucide-react";
+import productCones from "@/assets/product-cones.jpg";
+import productToppings from "@/assets/product-toppings.jpg";
+import productIngredients from "@/assets/product-ingredients.jpg";
 
 const products = [
   {
@@ -6,30 +9,35 @@ const products = [
     title: "Casquinhas para sorvetes",
     description: "Variedade de casquinhas para todos os tipos de sorvete, garantindo qualidade e sabor.",
     color: "primary",
+    image: productCones,
   },
   {
     icon: Droplets,
     title: "Bases, ligas e emulsificantes",
     description: "Preparados especiais para a produção de sorvetes cremosos e consistentes.",
     color: "secondary",
+    image: productIngredients,
   },
   {
     icon: Package,
     title: "Ingredientes e insumos",
     description: "Tudo que você precisa para criar sorvetes únicos e deliciosos.",
     color: "accent",
+    image: productIngredients,
   },
   {
     icon: Cherry,
     title: "Coberturas e toppings",
     description: "Complementos irresistíveis para finalizar seu sorvete com perfeição.",
     color: "primary",
+    image: productToppings,
   },
   {
     icon: Sparkles,
     title: "Produtos auxiliares",
     description: "Itens essenciais para auxiliar na produção e apresentação dos sorvetes.",
     color: "secondary",
+    image: productCones,
   },
 ];
 
@@ -67,6 +75,46 @@ export default function Products() {
             Trabalhamos com uma linha completa de produtos para atender todas as 
             necessidades da sua sorveteria.
           </p>
+        </div>
+
+        {/* Featured Images */}
+        <div className="grid md:grid-cols-3 gap-6 mb-16">
+          <div className="relative rounded-2xl overflow-hidden shadow-card group">
+            <img
+              src={productCones}
+              alt="Casquinhas e cones de sorvete variados"
+              className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4">
+              <h3 className="text-background font-heading font-bold text-lg">Casquinhas</h3>
+              <p className="text-background/80 text-sm">Variedade para todos os gostos</p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden shadow-card group">
+            <img
+              src={productToppings}
+              alt="Coberturas e toppings coloridos para sorvetes"
+              className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4">
+              <h3 className="text-background font-heading font-bold text-lg">Coberturas</h3>
+              <p className="text-background/80 text-sm">Sabores irresistíveis</p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden shadow-card group">
+            <img
+              src={productIngredients}
+              alt="Ingredientes para produção de sorvetes"
+              className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4">
+              <h3 className="text-background font-heading font-bold text-lg">Ingredientes</h3>
+              <p className="text-background/80 text-sm">Qualidade garantida</p>
+            </div>
+          </div>
         </div>
 
         {/* Products Grid */}

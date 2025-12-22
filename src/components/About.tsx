@@ -1,4 +1,5 @@
 import { Target, Eye, Heart, Users, Award, Truck } from "lucide-react";
+import aboutImage from "@/assets/about-image.jpg";
 
 const values = [
   {
@@ -38,6 +39,21 @@ export default function About() {
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
             Nascemos com a proposta de facilitar o dia a dia de quem trabalha com sorvetes.
           </p>
+        </div>
+
+        {/* Image Banner */}
+        <div className="relative mb-16 rounded-3xl overflow-hidden shadow-elevated">
+          <img
+            src={aboutImage}
+            alt="Produção artesanal de sorvetes - sorvetes coloridos sendo preparados em ambiente profissional"
+            className="w-full h-64 md:h-80 lg:h-96 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
+          <div className="absolute bottom-6 left-6 right-6">
+            <p className="text-background text-lg md:text-xl font-medium drop-shadow-lg">
+              Mais de uma década dedicando-se ao universo dos sorvetes
+            </p>
+          </div>
         </div>
 
         {/* History Card */}
