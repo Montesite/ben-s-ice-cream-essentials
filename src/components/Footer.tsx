@@ -13,7 +13,7 @@ export default function Footer() {
             <img
               src={logo}
               alt="Garagem do Ben"
-              className="h-12 sm:h-14 md:h-16 w-auto brightness-0 invert opacity-90"
+              className="h-12 sm:h-14 md:h-16 w-auto"
             />
           </div>
 
