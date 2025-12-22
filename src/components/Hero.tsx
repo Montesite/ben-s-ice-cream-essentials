@@ -1,6 +1,5 @@
 import { IceCream } from "lucide-react";
 import logo from "@/assets/logo.png";
-import heroImage from "@/assets/hero-icecream.jpg";
 
 export default function Hero() {
   const handleScrollToProducts = () => {
@@ -75,14 +74,14 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Hero Image */}
+          {/* Logo/Image */}
           <div className="flex-1 flex justify-center lg:justify-end">
             <div className="relative">
-              <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-3xl scale-110" />
+              <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-110" />
               <img
-                src={heroImage}
-                alt="Sorvetes artesanais coloridos com casquinhas, coberturas e toppings - Garagem do Ben"
-                className="relative w-80 md:w-[28rem] lg:w-[32rem] h-auto rounded-3xl shadow-elevated animate-float object-cover"
+                src={logo}
+                alt="Garagem do Ben - Produtos para Sorvete - Logo com casquinha de sorvete"
+                className="relative w-72 md:w-96 lg:w-[28rem] h-auto drop-shadow-2xl animate-float"
               />
             </div>
           </div>
