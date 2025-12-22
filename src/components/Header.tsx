@@ -64,17 +64,17 @@ export default function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto">
-        <nav className="flex items-center justify-between h-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <nav className="flex items-center justify-between h-16 sm:h-18 md:h-20">
           {/* Logo */}
           <button
             onClick={handleLogoClick}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 sm:gap-3"
           >
             <img
               src={logo}
               alt="Garagem do Ben - Produtos para Sorvete"
-              className="h-14 w-auto"
+              className="h-10 sm:h-12 md:h-14 w-auto"
             />
           </button>
 
