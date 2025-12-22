@@ -18,12 +18,8 @@ const Vitrine = () => {
 
     // Remove/oculta o badge do MonteSite APENAS nesta página
     const badgeEl = document.getElementById("montesite-footer-badge");
-    const prevBadgeDisplay = badgeEl?.style.display;
-    const prevBadgeHeight = badgeEl?.style.height;
     if (badgeEl) {
-      badgeEl.innerHTML = "";
       badgeEl.style.display = "none";
-      badgeEl.style.height = "0px";
     }
 
     calculateHeight();
@@ -38,8 +34,7 @@ const Vitrine = () => {
 
       // Restaura o badge nas outras páginas
       if (badgeEl) {
-        badgeEl.style.display = prevBadgeDisplay ?? "";
-        badgeEl.style.height = prevBadgeHeight ?? "";
+        badgeEl.style.display = "";
       }
     };
   }, []);
