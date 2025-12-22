@@ -11,7 +11,7 @@ const contactInfo = [
     icon: Phone,
     title: "Telefone",
     content: "Fale conosco pelo WhatsApp",
-    link: "https://wa.me/5511999999999",
+    link: "https://wa.me/5511985898953",
   },
   {
     icon: Mail,
@@ -113,7 +113,7 @@ export default function Contact() {
               a oferecer produtos de qualidade com o melhor custo-benefício.
             </p>
             <a
-              href="https://wa.me/5511999999999"
+              href="https://wa.me/5511985898953"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold text-lg hover:bg-mint-dark transition-all duration-300 shadow-elevated hover:shadow-soft"
