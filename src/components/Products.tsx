@@ -1,6 +1,6 @@
 import { IceCream, Droplets, Cherry, Package, Sparkles } from "lucide-react";
 import productCones from "@/assets/product-cones.jpg";
-import productToppings from "@/assets/product-toppings.jpg";
+import productToppings from "@/assets/product-toppings-new.jpg";
 import productIngredients from "@/assets/product-ingredients.jpg";
 
 const products = [
