@@ -4,7 +4,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Endereço",
-    content: "Av. Nova América, 1371",
+    content: "Av. Nova América, 1371 - Santa Cecília",
     subcontent: "Guarulhos, SP - CEP 07123-250",
   },
   {
