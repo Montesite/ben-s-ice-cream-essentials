@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-header.png";
 
 const navItems = [
@@ -14,6 +14,9 @@ const navItems = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +28,13 @@ export default function Header() {
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
+    
+    if (!isHomePage) {
+      // Navigate to home page with hash
+      navigate("/" + href);
+      return;
+    }
+    
     const element = document.querySelector(href);
     if (element) {
       const headerHeight = 80;
@@ -34,6 +44,15 @@ export default function Header() {
         top: offsetPosition,
         behavior: "smooth",
       });
+    }
+  };
+
+  const handleLogoClick = () => {
+    setIsMobileMenuOpen(false);
+    if (!isHomePage) {
+      navigate("/");
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -48,12 +67,8 @@ export default function Header() {
       <div className="container mx-auto">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a
-            href="#inicio"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#inicio");
-            }}
+          <button
+            onClick={handleLogoClick}
             className="flex items-center gap-3"
           >
             <img
@@ -61,7 +76,7 @@ export default function Header() {
               alt="Garagem do Ben - Produtos para Sorvete"
               className="h-14 w-auto"
             />
-          </a>
+          </button>
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
